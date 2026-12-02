@@ -23,9 +23,15 @@ mkdir -p ~/docker-lab/bab-3/html
 cd ~/docker-lab/bab-3
 ```
 
-**Bukti pembuatan direktori dan konfigurasi Compose (halaman 2):**
+### Dokumentasi Halaman 1
 
-![Pembuatan direktori dan compose.yaml](assets/bab-03-halaman-02.png)
+![Dokumentasi laporan halaman 1](assets/bab-03-halaman-01.png)
+
+### Dokumentasi Halaman 2
+
+Gambar berikut menunjukkan persiapan direktori praktikum dan pembuatan konfigurasi awal Docker Compose.
+
+![Persiapan direktori dan konfigurasi awal Compose - halaman 2](assets/bab-03-halaman-02.png)
 
 ## 3. Konfigurasi Aplikasi dan Container
 
@@ -57,11 +63,17 @@ Nginx dikonfigurasi dengan upstream `flask_backend` yang mengarah ke service `ap
 
 Halaman HTML statis dibuat pada folder `html`. Halaman tersebut menampilkan judul praktikum Docker Compose Bab 3 dan nama penyusun. Pada konfigurasi Nginx, halaman statis ditujukan untuk diakses melalui path `/static.html`.
 
-**Bukti pembuatan Flask, Dockerfile, konfigurasi Nginx, dan halaman statis (halaman 3–4):**
+### Dokumentasi Halaman 3
 
-![Pembuatan aplikasi dan konfigurasi service](assets/bab-03-halaman-03.png)
+Gambar ini ditempatkan setelah pembahasan pembuatan aplikasi Flask dan konfigurasi service/container.
 
-![Halaman statis dan validasi Compose](assets/bab-03-halaman-04.png)
+![Pembuatan aplikasi dan konfigurasi service - halaman 3](assets/bab-03-halaman-03.png)
+
+### Dokumentasi Halaman 4
+
+Gambar ini melanjutkan dokumentasi pembuatan halaman statis serta pemeriksaan awal konfigurasi Compose.
+
+![Halaman statis dan validasi Compose - halaman 4](assets/bab-03-halaman-04.png)
 
 ## 4. Validasi dan Menjalankan Stack
 
@@ -94,9 +106,11 @@ docker compose ps
 
 Hasil pada laporan menunjukkan container PostgreSQL berstatus `Up (healthy)`, sedangkan container aplikasi dan Nginx berstatus berjalan.
 
-**Bukti validasi, build, dan status container (halaman 4–5):**
+### Dokumentasi Halaman 5
 
-![Validasi konfigurasi dan service](assets/bab-03-halaman-05.png)
+Gambar berikut menjadi bukti validasi konfigurasi, proses build, dan pemeriksaan status container.
+
+![Validasi konfigurasi dan status container - halaman 5](assets/bab-03-halaman-05.png)
 
 ## 5. Pengujian Aplikasi
 
@@ -120,11 +134,17 @@ Browser digunakan untuk membuka `http://localhost:8080`. Halaman yang ditampilka
 
 Health endpoint diperiksa secara terpisah menggunakan curl dan menghasilkan HTTP `200 OK`. Sementara itu, pengujian halaman statis yang terlihat pada laporan masih menghasilkan `404 Not Found`, sehingga pemetaan path dan lokasi file perlu diperiksa kembali.
 
-**Bukti pengujian curl, browser, health endpoint, dan halaman statis (halaman 6–7):**
+### Dokumentasi Halaman 6
 
-![Hasil pengujian aplikasi](assets/bab-03-halaman-06.png)
+Gambar ini memperlihatkan hasil pengujian aplikasi melalui terminal, termasuk respons endpoint yang diuji.
 
-![Pengujian halaman statis dan pemeriksaan log](assets/bab-03-halaman-07.png)
+![Hasil pengujian aplikasi - halaman 6](assets/bab-03-halaman-06.png)
+
+### Dokumentasi Halaman 7
+
+Gambar ini melanjutkan pengujian halaman statis dan dokumentasi awal pemeriksaan log.
+
+![Pengujian halaman statis dan pemeriksaan log - halaman 7](assets/bab-03-halaman-07.png)
 
 ## 6. Pemeriksaan Log
 
@@ -152,11 +172,17 @@ Pemeriksaan log membantu membedakan kondisi setiap service. Log PostgreSQL menun
 
 Pada log Nginx terlihat pesan `unknown directive "loaction"` pada file konfigurasi. Pesan tersebut mengindikasikan kemungkinan salah ketik direktif `location` menjadi `loaction`. Kesalahan sintaks ini perlu diperbaiki sebelum mengandalkan konfigurasi Nginx. Log juga memperlihatkan request `/static.html` yang berakhir dengan status 404.
 
-**Bukti pemeriksaan log seluruh service, real-time, dan service tertentu (halaman 7–9):**
+### Dokumentasi Halaman 8
 
-![Log service dan log real-time](assets/bab-03-halaman-08.png)
+Gambar berikut berisi pemeriksaan log service dan pemantauan log secara real-time.
 
-![Log PostgreSQL dan Nginx](assets/bab-03-halaman-09.png)
+![Pemeriksaan log service dan log real-time - halaman 8](assets/bab-03-halaman-08.png)
+
+### Dokumentasi Halaman 9
+
+Gambar ini melanjutkan pemeriksaan log PostgreSQL dan Nginx, termasuk pesan yang digunakan untuk analisis troubleshooting.
+
+![Pemeriksaan log PostgreSQL dan Nginx - halaman 9](assets/bab-03-halaman-09.png)
 
 ## 7. Menghentikan Lingkungan
 
@@ -176,9 +202,11 @@ docker compose down -v
 
 Perintah `docker compose down` mempertahankan named volume `pg-data`, sehingga data database dapat digunakan kembali ketika stack dijalankan lagi. Sebaliknya, `docker compose down -v` menghapus volume yang dikelola Compose dan dapat menghilangkan data PostgreSQL secara permanen apabila tidak tersedia backup.
 
-**Bukti penghentian lingkungan dan penghapusan volume (halaman 10):**
+### Dokumentasi Halaman 10
 
-![Proses docker compose down dan docker compose down -v](assets/bab-03-halaman-10.png)
+Gambar terakhir pada rangkaian bukti praktikum menunjukkan proses penghentian stack dan penghapusan volume.
+
+![Penghentian stack dan penghapusan volume - halaman 10](assets/bab-03-halaman-10.png)
 
 ## 8. Evaluasi dan Latihan Mandiri
 
