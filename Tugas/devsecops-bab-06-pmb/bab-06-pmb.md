@@ -198,3 +198,12 @@ WHERE time >= NOW() - INTERVAL '10 minutes'
 GROUP BY date_trunc('minute', time)
 ORDER BY minute DESC;
 ```
+
+### Kesimpulan
+Berdasarkan praktikum Workshop DevOps Bab 6, dapat disimpulkan bahwa penerapan Centralized Logging menggunakan Fluent Bit dan PostgreSQL dapat membantu mengumpulkan, menyimpan, serta menganalisis log dari berbagai layanan aplikasi secara terpusat. Melalui simulasi aplikasi PMB, berhasil dilakukan pengujian terhadap beberapa kondisi, mulai dari proses pendaftaran normal, simulasi kegagalan akibat dependency timeout, hingga pemulihan layanan (recovery). Hasil pengujian menunjukkan bahwa sistem mampu membedakan kondisi berhasil dan gagal berdasarkan status verifikasi serta kode kegagalan yang dihasilkan.
+
+Penerapan Fluent Bit juga berhasil mengumpulkan log dari beberapa layanan, yaitu registration-api, auth-service, dan verification-worker, kemudian menyimpannya ke dalam database PostgreSQL. Penggunaan request_id memudahkan proses penelusuran aktivitas transaksi sehingga kronologi kejadian dan sumber permasalahan dapat diketahui dengan lebih terstruktur. Selain itu, pengujian buffering membuktikan bahwa Fluent Bit mampu menyimpan log sementara ketika database log tidak tersedia dan mengirimkannya kembali setelah layanan database aktif. Hal ini ditunjukkan dengan peningkatan jumlah log dari 1.798 menjadi 1.819 record.
+
+Dari praktikum ini juga diperoleh pemahaman mengenai pentingnya structured logging dalam proses pemantauan dan investigasi insiden. Format log yang terstruktur memudahkan pencarian, pengelompokan, dan analisis menggunakan query SQL. Pengelolaan log juga perlu memperhatikan kapasitas penyimpanan, mekanisme buffering, keamanan informasi, serta pemisahan data transaksi dengan data logging agar proses investigasi tidak mengganggu operasional aplikasi.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman bahwa centralized logging merupakan salah satu komponen penting dalam penerapan DevOps karena membantu meningkatkan visibilitas aktivitas aplikasi, mempercepat identifikasi gangguan, dan mempermudah proses analisis insiden. Dengan adanya sistem logging terpusat, pengelolaan aplikasi dapat dilakukan secara lebih terstruktur, terukur, dan mudah dievaluasi.
