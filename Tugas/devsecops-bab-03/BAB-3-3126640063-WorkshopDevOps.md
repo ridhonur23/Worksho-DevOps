@@ -420,3 +420,15 @@ Penggunaan `condition: service_healthy` memastikan container yang bergantung pad
 ### 5. Bagaimana strategi backup volume untuk database produksi?
 
 Menggunakan perkakas native seperti `pg_dump` atau `pg_dumpall` secara berkala (*scheduled backup*), mengaktifkan *Write-Ahead Logging* (WAL) streaming ke storage terpisah, serta menguji prosedur *disaster recovery* secara berkala. Strategi ini bertujuan untuk mengurangi risiko kehilangan data dan memastikan database dapat dipulihkan ketika terjadi gangguan.
+
+### Kesimpulan
+
+## 10. Kesimpulan
+
+Berdasarkan hasil praktikum Workshop DevOps Bab 3, dapat disimpulkan bahwa Docker menyediakan lingkungan yang terstruktur untuk menjalankan dan mengelola aplikasi berbasis multi-container. Melalui praktikum ini, telah dipelajari penerapan User-Defined Bridge Network untuk menghubungkan beberapa container menggunakan nama container sebagai identitas komunikasi, sehingga komunikasi antarservice dapat dilakukan dengan lebih mudah dan terisolasi.
+
+Praktikum penggunaan Docker Volume juga menunjukkan bahwa data dapat tetap tersimpan meskipun container dihapus. Proses backup menggunakan arsip TAR berhasil memberikan pemahaman mengenai pentingnya pengelolaan dan pencadangan data untuk menghindari kehilangan informasi. Selain itu, implementasi Docker Compose dengan Nginx, Flask, dan PostgreSQL berhasil menunjukkan bagaimana beberapa service dapat diintegrasikan dalam satu lingkungan aplikasi. Hasil pengujian HTTP memperoleh respons `200 OK`, sedangkan pengujian endpoint API menghasilkan respons JSON `{"status": "connected"}`. Hal ini membuktikan bahwa komunikasi antara Nginx, Flask, dan PostgreSQL telah berjalan sesuai konfigurasi.
+
+Dari sisi keamanan dan operasional, praktikum ini memberikan pemahaman mengenai pentingnya isolasi jaringan, pembatasan akses database, pengelolaan kredensial, penggunaan user non-root, serta pembatasan resource container. Proses troubleshooting juga memberikan pengalaman dalam mengidentifikasi kesalahan konfigurasi direktori dan memperbaikinya melalui pemeriksaan struktur file serta pembuatan direktori yang diperlukan.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman dan pengalaman langsung dalam membangun, menghubungkan, menguji, serta mengelola aplikasi berbasis container menggunakan Docker. Konsep yang telah dipelajari menjadi dasar penting dalam membangun lingkungan aplikasi yang lebih terisolasi, terintegrasi, aman, dan mudah dikelola, khususnya untuk penerapan DevOps pada lingkungan pengembangan maupun production-like environment.
