@@ -123,16 +123,16 @@ Memantau status container (`docker compose ps`), log PostgreSQL, kesiapan koneks
 
 ## 6. Checklist PASS
 
-* `docker compose config` tidak menghasilkan galat.
-* PostgreSQL berstatus `healthy`.
-* Tabel `students` dan data awal tersedia.
-* pgAdmin dapat terhubung menggunakan hostname `postgres-db`.
-* Data tetap tersedia setelah `docker compose down` dan `up`.
-* Backup dump berukuran lebih dari nol.
-* Checksum backup valid.
-* Restore berhasil pada database `labdb_restore_test`.
-* Jumlah dan isi record hasil restore sesuai database sumber.
-* Credential dan dump tidak masuk repository Git.
+* `docker compose config` tidak menghasilkan galat. ✅
+* PostgreSQL berstatus `healthy`. ✅
+* Tabel `students` dan data awal tersedia. ✅
+* pgAdmin dapat terhubung menggunakan hostname `postgres-db`. ✅
+* Data tetap tersedia setelah `docker compose down` dan `up`. ✅
+* Backup dump berukuran lebih dari nol. ✅
+* Checksum backup valid. ✅
+* Restore berhasil pada database `labdb_restore_test`. ✅
+* Jumlah dan isi record hasil restore sesuai database sumber. ✅
+* Credential dan dump tidak masuk repository Git. ✅
 
 ---
 
@@ -152,3 +152,13 @@ Memantau status container (`docker compose ps`), log PostgreSQL, kesiapan koneks
 
 5. **Apa dampak `docker compose down -v` terhadap database?**
    Perintah tersebut menghentikan dan menghapus container sekaligus menghapus volume yang dikelola oleh Compose. Jika database menggunakan volume tersebut, data database bisa ikut terhapus. Jadi, sebelum menjalankan perintah ini, pastikan data penting sudah memiliki backup.
+
+   
+### Kesimpulan
+Berdasarkan praktikum Workshop DevOps Bab 5, dapat disimpulkan bahwa pengelolaan database PostgreSQL menggunakan Docker Compose berhasil diterapkan, mulai dari proses konfigurasi, inisialisasi database, pengelolaan data, hingga pencadangan dan pemulihan database (backup and restore).
+
+Melalui praktikum ini, berhasil dibuat lingkungan database PostgreSQL dan pgAdmin menggunakan container Docker yang saling terhubung melalui jaringan internal. Proses inisialisasi berhasil membuat tabel students beserta data awal. Penggunaan Docker Volume juga membuktikan bahwa data database tetap tersimpan meskipun container dihentikan dan dibuat ulang menggunakan perintah docker compose down dan docker compose up.
+
+Pengujian backup menggunakan pg_dump berhasil menghasilkan file dump dengan ukuran lebih dari nol dan checksum SHA-256 yang valid. Selanjutnya, proses restore berhasil dilakukan pada database terpisah, yaitu labdb_restore_test. Hasil pemeriksaan menunjukkan bahwa jumlah dan isi record pada database hasil restore sesuai dengan database sumber. Selain itu, penggunaan file .env dan .gitignore diterapkan untuk membantu menjaga keamanan credential serta mencegah file backup masuk ke repository Git.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman mengenai pentingnya pengelolaan database menggunakan container, persistensi data melalui volume, serta penerapan mekanisme backup dan restore untuk menjaga ketersediaan dan keamanan data. Dengan demikian, database tidak hanya perlu dipastikan berjalan dengan baik, tetapi juga harus memiliki mekanisme pencadangan dan pemulihan yang telah diuji agar data tetap dapat digunakan ketika terjadi gangguan atau kehilangan data.
