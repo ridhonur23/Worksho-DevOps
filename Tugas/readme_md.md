@@ -2,7 +2,7 @@
 
 - **Nama:** Moch Ridho Nur Mahendra Putra
 - **NRP:** 3126640063
-- **Program Studi:** D4 - LJ Teknik Informatika — Politeknik Elektronika Negeri Surabaya (PENS)
+- **Program Studi:** D4 Teknik Informatika — Politeknik Elektronika Negeri Surabaya (PENS)
 - **Dosen Pengampu:** Bapak Dr. Ferry Astika Saputra, S.T., M.Sc.
 
 ---
@@ -11,10 +11,10 @@
 
 | Praktikum | Topik | Markdown | PDF |
 | :--- | :--- | :--- | :--- |
-| **Bab 1** | Pengenalan Kontainerisasi & Docker Engine | [`laporan-praktikum-bab-01.md`](./laporan-praktikum-bab-01.md) | [`3126640063_Workshop_DevOps_Praktikum_1.pdf`](./3126640063_Workshop_DevOps_Praktikum_1.pdf) |
-| **Bab 2** | Manajemen Image & Dockerfile | [`laporan-praktikum-bab-02.md`](./laporan-praktikum-bab-02.md) | [`3126640063_Workshop_DevOps_Praktikum_2.pdf`](./3126640063_Workshop_DevOps_Praktikum_2.pdf) |
-| **Bab 3** | Docker Network, Volume, & Multi-Container Compose | [`laporan-praktikum-bab-03.md`](./laporan-praktikum-bab-03.md) | [`3126640063_Workshop_DevOps_Praktikum_3.pdf`](./3126640063_Workshop_DevOps_Praktikum_3.pdf) |
-| **Bab 4** | Web Service Container: Apache, Nginx, Reverse Proxy, & TLS | [`laporan-praktikum-bab-04.md`](./laporan-praktikum-bab-04.md) | [`3126640063_Workshop_DevOps_Praktikum_4.pdf`](./3126640063_Workshop_DevOps_Praktikum_4.pdf) |
-| **Bab 5** | Database Service di Docker: PostgreSQL | [`laporan-praktikum-bab-05.md`](./laporan-praktikum-bab-05.md) | [`3126640063_Workshop_DevOps_Praktikum_5.pdf`](./3126640063_Workshop_DevOps_Praktikum_5.pdf) |
-| **Bab 6** | Centralized Logging dengan Fluent Bit dan PostgreSQL | [`laporan-praktikum-bab-06.md`](./laporan-praktikum-bab-06.md) | [`3126640063_Workshop_DevOps_Praktikum_6.pdf`](./3126640063_Workshop_DevOps_Praktikum_6.pdf) |
-| **Bab 7** | Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana | [`laporan-praktikum-bab-07.md`](./laporan-praktikum-bab-07.md) | [`3126640063_Workshop_DevOps_Praktikum_7.pdf`](./3126640063_Workshop_DevOps_Praktikum_7.pdf) |
+| **Bab 1** | Pengenalan Kontainerisasi & Docker Engine | [`Tugas/devsecops-bab-01/bab-01.md`](./Tugas/devsecops-bab-01/bab-01.md) | [`Tugas/devsecops-bab-01/Tugas BAB 1 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-01/Tugas%20BAB%201%203126640063%20Ridho.pdf) |
+| **Bab 2** | Manajemen Image & Dockerfile | [`Tugas/devsecops-bab-02/Tugas_BAB_2_3126640063_Ridho.md`](./Tugas/devsecops-bab-02/Tugas_BAB_2_3126640063_Ridho.md) | [`Tugas/devsecops-bab-02/Tugas BAB 2 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-02/Tugas%20BAB%202%203126640063%20Ridho.pdf) |
+| **Bab 3** | Docker Network, Volume, & Multi-Container Compose | [`Tugas/devsecops-bab-03/BAB-3-3126640063.md`](./Tugas/devsecops-bab-03/BAB-3-3126640063.md) | [`Tugas/devsecops-bab-03/Tugas BAB 3 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-03/Tugas%20BAB%203%203126640063%20Ridho.pdf) |
+| **Bab 4** | Web Service Container: Apache, Nginx, Reverse Proxy, & TLS | [`Tugas/devsecops-bab-04/Tugas_BAB_4_3126640063_Ridho.md`](./Tugas/devsecops-bab-04/Tugas_BAB_4_3126640063_Ridho.md) | [`Tugas/devsecops-bab-04/Tugas BAB 4 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-04/Tugas%20BAB%204%203126640063%20Ridho.pdf) |
+| **Bab 5** | Database Service di Docker: PostgreSQL | [`Tugas/devsecops-bab-05/BAB-5-3126640063.md`](./Tugas/devsecops-bab-05/BAB-5-3126640063.md) | [`Tugas/devsecops-bab-05/Tugas BAB 5 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-05/Tugas%20BAB%205%203126640063%20Ridho.pdf) |
+| **Bab 6** | Centralized Logging dengan Fluent Bit dan PostgreSQL | [`Tugas/devsecops-bab-06/bab-06.md`](./Tugas/devsecops-bab-06/bab-06.md) | [`Tugas/devsecops-bab-06/Tugas BAB 6 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-06/Tugas%20BAB%206%203126640063%20Ridho.pdf) |
+| **Bab 7** | Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana | [`Tugas/devsecops-bab-07/bab-07.md`](./Tugas/devsecops-bab-07/bab-07.md) | [`Tugas/devsecops-bab-07/Tugas BAB 7 3126640063 Ridho.pdf`](./Tugas/devsecops-bab-07/Tugas%20BAB%207%203126640063%20Ridho.pdf) |
