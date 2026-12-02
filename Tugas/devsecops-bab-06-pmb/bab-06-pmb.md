@@ -167,27 +167,27 @@ Berdasarkan hasil pengujian verify.sh, seluruh layanan PMB berhasil berjalan den
 ## Evaluasi dan Latihan Mandiri
 
 
-### Apa risiko kehilangan log ketika Fluent Bit tidak tersedia?
+### 1. Apa risiko kehilangan log ketika Fluent Bit tidak tersedia?
 
 Ketika Fluent Bit tidak tersedia, log dari aplikasi berisiko tidak terkumpul dan tidak terkirim ke database log. Jika mekanisme buffering aktif, log dapat disimpan sementara dan dikirim kembali setelah Fluent Bit atau layanan tujuan berjalan normal. Namun, jika kapasitas buffer penuh atau terjadi kerusakan penyimpanan, sebagian log berpotensi hilang. Akibatnya, proses pemantauan dan investigasi gangguan menjadi kurang lengkap
 
 
-### Mengapa structured logging lebih mudah dianalisis dibanding plain text logging?
+### 2. Mengapa structured logging lebih mudah dianalisis dibanding plain text logging?
 
 Structured logging menggunakan format terstruktur seperti JSON yang memiliki pasangan key-value, misalnya timestamp, service, severity, event, dan request_id. Data tersebut lebih mudah difilter, dikelompokkan, dan dicari menggunakan query SQL. Sementara itu, plain text logging berupa teks biasa sehingga membutuhkan proses parsing tambahan untuk mengambil informasi tertentu
 
 
-### Kapan PostgreSQL tidak lagi cocok sebagai log storage utama?
+### 3. Kapan PostgreSQL tidak lagi cocok sebagai log storage utama?
 
 PostgreSQL mulai kurang cocok digunakan sebagai penyimpanan log utama ketika volume log semakin besar, kecepatan penulisan sangat tinggi, kebutuhan pencarian dan analisis semakin kompleks, serta kebutuhan penyimpanan jangka panjang meningkat. Dalam kondisi tersebut, sistem khusus log seperti Elasticsearch atau OpenSearch dapat menjadi alternatif yang lebih sesuai
 
 
-### Apa perbedaan log untuk observability dan log untuk forensik?
+### 4. Apa perbedaan log untuk observability dan log untuk forensik?
 
 Log untuk observability digunakan untuk memantau kondisi aplikasi, mendeteksi gangguan, dan mengetahui performa layanan secara real-time. Sementara itu, log untuk forensik digunakan untuk menyelidiki kejadian atau insiden secara mendalam dengan melihat kronologi aktivitas, sumber kejadian, dan bukti yang berkaitan. Log forensik membutuhkan integritas, kelengkapan, serta perlindungan data agar bukti tidak mudah diubah
 
 
-### Buat query SQL untuk menampilkan jumlah log per menit dalam 10 menit terakhir.
+### 5. Buat query SQL untuk menampilkan jumlah log per menit dalam 10 menit terakhir.
 
 ```sql
 SELECT
