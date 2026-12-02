@@ -39,6 +39,7 @@ Mengatur file sensitif dan log lokal agar tidak ikut ter-commit ke Git.
 Digunakan untuk menjalankan beberapa container yang saling terhubung dalam sistem centralized logging (service: `postgres-db`, `fluent-bit`, `generator-auth`, `generator-api`, dan `generator-worker`).
 
 ![Kotak Script 3 - File compose.yaml](images/script_compose.png)
+
 File compose.yaml digunakan untuk menjalankan beberapa container 
 yang saling terhubung dalam sistem centralized logging. Di dalamnya 
 terdapat lima service, yaitu postgres-db, fluent-bit, generator-auth, 
@@ -62,6 +63,7 @@ memastikan PostgreSQL sudah siap sebelum Fluent Bit dijalankan.
 Skrip inisialisasi database PostgreSQL yang dijalankan otomatis saat container pertama kali dibuat untuk membuat user khusus, schema `logs`, dan tabel `logs.fluentbit`.
 
 ![Kotak Script 4 - File init/01-init-logging.sh](images/script_init.png)
+
 File ini merupakan script inisialisasi database PostgreSQL yang 
 dijalankan saat pertama kali container database dibuat. Script diawali 
 dengan pengecekan beberapa environment variable, seperti username 
@@ -85,6 +87,7 @@ database.
 Mengatur layanan Fluent Bit, input (forward port 24224), serta output (pgsql dan stdout).
 
 ![Kotak Script 5 - File fluent-bit/fluent-bit.conf](images/script_fluent_bit.png)
+
 Pada file fluent-bit.conf, terdapat beberapa bagian konfigurasi yang 
 mengatur cara kerja Fluent Bit. Bagian [SERVICE] digunakan untuk 
 mengatur layanan Fluent Bit, seperti interval pengiriman log, lokasi 
@@ -108,6 +111,7 @@ pemeriksaan.
 Berisi kumpulan query SQL untuk memeriksa jumlah event, distribusi tag, metadata terstruktur, pencarian severity, dan ringkasan per menit.
 
 ![Kotak Script 6 - File queries/analysis.sql](images/script_analysis.png)
+
 File analysis.sql berisi beberapa query SQL yang digunakan untuk 
 memeriksa dan menganalisis log yang tersimpan di database 
 PostgreSQL. Pada bagian awal terdapat perintah \pset pager off untuk 
@@ -132,6 +136,7 @@ sehingga tidak dijalankan
 Skrip Bash untuk menjalankan infrastruktur database dan Fluent Bit, memeriksa kesiapan endpoint, lalu menjalankan container generator.
 
 ![Kotak Script 7 - File scripts/generate-logs.sh](images/script_generate_logs.png)
+
 File ini merupakan script Bash yang digunakan untuk menjalankan 
 service PostgreSQL dan Fluent Bit terlebih dahulu, kemudian memeriksa 
 kesiapan Fluent Bit melalui health endpoint. Setelah Fluent Bit siap, 
@@ -144,6 +149,7 @@ dan pengumpulan log lebih mudah dipantau.
 Skrip pengujian fitur buffering ketika PostgreSQL dihentikan sementara, lalu dipulihkan kembali untuk memastikan tidak ada log yang hilang.
 
 ![Kotak Script 8 - File scripts/test-buffering.sh](images/script_test_buffering.png)
+
 File ini merupakan script Bash untuk menguji fitur buffering Fluent Bit 
 ketika PostgreSQL dihentikan sementara. Script menghitung jumlah log 
 sebelum pengujian, menghentikan PostgreSQL, lalu menjalankan tiga 
@@ -161,6 +167,7 @@ tersedia dan dapat dikirim kembali setelah PostgreSQL aktif.
 * **Pemberian Izin Eksekusi & Validasi:** Menggunakan `chmod +x` dan perintah `docker compose config --quiet`.
 
 ![Kotak Perintah B - Validasi berkas konfigurasi](images/perintah_b.png)
+
 Munculnya peringatan variable is not set terjadi karena file .env belum 
 tersedia atau variabel yang dibutuhkan belum diisi. File .env.example 
 disalin menjadi .env dan diedit menggunakan Nano untuk mengisi 
@@ -175,6 +182,7 @@ peringatan error lagi.
 * **Menjalankan Pipeline:** Menjalankan skrip `generate-logs.sh`.
 
 ![Kotak Perintah C - Menjalankan pipeline dan generator](images/perintah_c.png)
+
 Pada tahap ini, script generate-logs.sh berhasil menjalankan 
 PostgreSQL dan Fluent Bit, serta tiga container generator untuk 
 menghasilkan log simulasi. Setelah sekitar 20–25 detik, ketiga generator 
@@ -201,6 +209,7 @@ menerima dan menyimpan log yang dihasilkan.
 ![Buffering 1 - Hasil eksekusi test-buffering.sh](images/perintah_f_1.png)
 
 ![Buffering 2 - Log aktivitas retry Fluent Bit](images/perintah_f_2.png)
+
 Hasil uji coba log menunjukkan bahwa Fluent Bit berhasil menerima log 
 dari ketiga container dan mengirimkannya ke PostgreSQL. Ketika 
 database dihentikan sementara, log mengalami kegagalan pengiriman 
@@ -213,6 +222,7 @@ dikumpulkan meskipun database sempat tidak tersedia.
 
 Verifikasi tipe data dapat dilakukan dengan: 
 ![Buffering 4 - Verifikasi tipe data JSONB](images/perintah_f_4.png)
+
 Hasil pengujian menunjukkan bahwa seluruh 120 record log berhasil 
 tersimpan menggunakan tipe data JSONB pada PostgreSQL. Hal ini 
 membuktikan bahwa penyimpanan log telah berjalan sesuai dengan 
