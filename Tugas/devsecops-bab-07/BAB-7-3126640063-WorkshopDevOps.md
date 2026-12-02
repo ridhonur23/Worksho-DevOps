@@ -238,7 +238,7 @@ Pada Grafana Explore, pilih datasource PostgreSQL Logs Bab 6 dan gunakan query:
 ## Latihan Mandiri
 
 
-### Hitung estimasi penggunaan CPU host tanpa recording rule, lalu bandingkan hasil dan biaya query dengan recording rule.
+### 1. Hitung estimasi penggunaan CPU host tanpa recording rule, lalu bandingkan hasil dan biaya query dengan recording rule.
 
 
 ![Gambar 34](images/gambar_34.png)
@@ -254,7 +254,7 @@ Berdasarkan pengujian, estimasi penggunaan CPU host tanpa Recording Rule sebesar
 Penggunaan Recording Rule membuat query lebih sederhana karena Prometheus menyimpan hasil perhitungan CPU secara berkala. Metode ini berpotensi mengurangi beban komputasi ketika query digunakan berulang kali pada dashboard. Namun, Recording Rule juga membutuhkan penyimpanan time series tambahan.
 
 
-### Ubah interval scrape menjadi 5 detik dan 30 detik. Ukur dampak terhadap jumlah sampel serta kemampuan melihat spike singkat.
+### 2. Ubah interval scrape menjadi 5 detik dan 30 detik. Ukur dampak terhadap jumlah sampel serta kemampuan melihat spike singkat.
 
 
 ![Gambar 37](images/gambar_37.png)
@@ -280,7 +280,7 @@ Penggunaan Recording Rule membuat query lebih sederhana karena Prometheus menyim
 ![Gambar 43](images/gambar_43.png)
 
 
-### Buat alert filesystem tersisa di bawah 10 persen dan unit test menggunakan promtool.
+### 3. Buat alert filesystem tersisa di bawah 10 persen dan unit test menggunakan promtool.
 
 
 ![Gambar 44](images/gambar_44.png)
@@ -292,7 +292,7 @@ Penggunaan Recording Rule membuat query lebih sederhana karena Prometheus menyim
 ![Gambar 46](images/gambar_46.png)
 
 
-### Identifikasi label cAdvisor dengan cardinality tertinggi. Jelaskan label mana yang layak dipertahankan atau dipindahkan ke log.
+### 4. Identifikasi label cAdvisor dengan cardinality tertinggi. Jelaskan label mana yang layak dipertahankan atau dipindahkan ke log.
 
 
 ![Gambar 47](images/gambar_47.png)
@@ -309,10 +309,10 @@ Penggunaan Recording Rule membuat query lebih sederhana karena Prometheus menyim
 Berdasarkan hasil pengukuran menggunakan PromQL pada metrik `container_cpu_usage_seconds_total`, label `id` memiliki cardinality tertinggi dengan 38 nilai unik. Sementara itu, label `name`, `image`, dan `container_label_com_docker_compose_service` masing-masing memiliki 7 nilai unik. Label `id` memiliki cardinality lebih tinggi karena setiap container dapat memiliki identitas yang berbeda dan berubah ketika container dibuat ulang. Oleh karena itu, label `id` perlu dipertimbangkan untuk tidak digunakan pada metrik dengan retensi jangka panjang dan informasi detailnya dapat disimpan melalui sistem logging. Label `name`, `image`, dan `container_label_com_docker_compose_service` layak dipertahankan karena membantu proses identifikasi, pengelompokan, dan pemantauan penggunaan resource container.
 
 
-### Tambahkan panel network receive/transmit menggunakan rate(node_network_receive_bytes_total[5m]) dan rate(node_network_transmit_bytes_total[5m]).
+### 5. Tambahkan panel network receive/transmit menggunakan rate(node_network_receive_bytes_total[5m]) dan rate(node_network_transmit_bytes_total[5m]).
 
 
-### Hubungkan kenaikan CPU container dengan log Bab 6 pada rentang waktu yang sama dan jelaskan apakah korelasi tersebut cukup untuk menyatakan sebab-akibat.
+### 6. Hubungkan kenaikan CPU container dengan log Bab 6 pada rentang waktu yang sama dan jelaskan apakah korelasi tersebut cukup untuk menyatakan sebab-akibat.
 
 
 ![Gambar 51](images/gambar_51.png)
@@ -332,3 +332,13 @@ SLI (Service Level Indicator) merupakan indikator yang digunakan untuk mengukur 
 Penggunaan CPU tidak dapat dijadikan pengganti langsung untuk mengukur availability pengguna karena CPU hanya menunjukkan tingkat penggunaan sumber daya prosesor pada server atau container, bukan menunjukkan apakah aplikasi dapat diakses dan digunakan oleh pengguna. Sebagai contoh, penggunaan CPU yang rendah belum tentu berarti aplikasi berjalan normal karena service bisa mengalami error atau database tidak dapat diakses. Sebaliknya, penggunaan CPU yang tinggi belum tentu menyebabkan aplikasi tidak tersedia karena aplikasi masih dapat memberikan respons kepada pengguna.
 
 Dengan demikian, CPU lebih tepat digunakan untuk memantau penggunaan resource server, sedangkan availability perlu diukur berdasarkan keberhasilan aplikasi dalam memberikan layanan kepada pengguna. Oleh karena itu, pengukuran kualitas layanan perlu memperhatikan beberapa indikator, seperti availability, response time, dan error rate, bukan hanya penggunaan CPU.
+
+### Kesimpulan
+
+Berdasarkan praktikum Workshop DevOps Bab 7, dapat disimpulkan bahwa penggunaan Prometheus dan Grafana dapat membantu melakukan monitoring resource serta kondisi layanan aplikasi secara terpusat. Melalui praktikum ini, berhasil dilakukan konfigurasi monitoring menggunakan Prometheus, Node Exporter, cAdvisor, dan Grafana, mulai dari validasi konfigurasi, pengumpulan metrik, pembuatan dashboard, hingga pengujian alert berdasarkan kondisi tertentu.
+
+Pengujian menunjukkan bahwa Recording Rule dapat menyederhanakan proses query dan berpotensi mengurangi beban komputasi ketika metrik digunakan secara berulang. Perubahan scrape interval juga menunjukkan bahwa frekuensi pengambilan data memengaruhi jumlah sampel dan kemampuan sistem dalam menangkap lonjakan penggunaan resource. Selain itu, pembuatan alert FilesystemSpaceLow dan pengujian menggunakan promtool membantu memastikan aturan monitoring dapat berjalan sesuai kondisi yang ditentukan.
+
+Praktikum ini juga memberikan pemahaman mengenai pentingnya pengelolaan cardinality pada metrik cAdvisor, khususnya penggunaan label id yang memiliki cardinality tertinggi sebanyak 38 nilai unik. Integrasi monitoring Bab 7 dengan centralized logging Bab 6 memungkinkan penggunaan resource container dibandingkan dengan aktivitas aplikasi pada rentang waktu yang sama. Hasil pengamatan menunjukkan adanya indikasi korelasi antara aktivitas retry pada worker dan penggunaan CPU, tetapi belum cukup untuk membuktikan hubungan sebab-akibat.
+
+Dengan demikian, monitoring aplikasi tidak cukup hanya mengandalkan penggunaan CPU, tetapi juga perlu memperhatikan indikator kualitas layanan seperti availability, request success rate, response time, dan error rate. Penerapan SLI dan SLO memberikan acuan untuk mengevaluasi kualitas layanan berdasarkan pengalaman pengguna. Secara keseluruhan, praktikum ini memberikan pemahaman mengenai penerapan observability melalui kombinasi metrics, logging, alerting, dan dashboard untuk membantu mendeteksi permasalahan serta menjaga keandalan layanan aplikasi
