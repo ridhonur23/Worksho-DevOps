@@ -214,8 +214,76 @@ mount path, environment variables, dan status healthcheck) dalam bentuk
 JSON.
 ![docker inspect](images/gambar_28.png)
 
-## 6. Analisis Troubleshooting, Keamanan, dan Evaluasi
+## Analisis Troubleshooting dan Diagnostik
 
-- **Troubleshooting:** Error `No such file or directory` saat menulis `html/index.html` diselesaikan dengan membuat direktori `mkdir -p html app` terlebih dahulu.
-- **Keamanan & Operasional:** Hindari kredensial plain-text, jalankan proses aplikasi sebagai user non-root, gunakan TLS/HTTPS untuk trafik eksternal, tetapkan limit resource (`cpus` dan `memory`), serta lakukan backup database (`pg_dump` / volume snapshot) secara berkala.
-- **Evaluasi:** User-defined bridge mendukung DNS otomatis antar-container dan isolasi jaringan; bind mount mengekspos path host sehingga perlu pembatasan akses; `docker compose down -v` ikut menghapus named volume; `depends_on` dengan `condition: service_healthy` menunggu database siap menerima koneksi.
+1. **Masalah yang Terjadi:**
+   - Saat mengeksekusi perintah pembuatan file HTML `cat << 'EOF' > html/index.html`, sistem mengembalikan error:
+     ```bash
+     -bash: html/index.html: No such file or directory
+     ```
+
+2. **Diagnostik:**
+   - Pemeriksaan hierarki direktori menggunakan perintah shell menunjukkan bahwa subdirektori `html/` dan `app/` belum dibuat di dalam path `~/docker-lab/bab-3`.
+
+3. **Tindakan Perbaikan:**
+   - Membuat direktori tujuan menggunakan perintah `mkdir -p html app`.
+   - Mengulangi proses penulisan file HTML dan komponen aplikasi Flask setelah direktori berhasil dibuat.
+
+## Analisis Risiko Keamanan dan Operasional
+
+1. **Risiko Keamanan:**
+   - Kredensial database (`POSTGRES_USER`, `POSTGRES_PASSWORD`) ditulis secara eksplisit (*plain-text*) di dalam file `docker-compose.yml`.
+   - Container aplikasi Flask berjalan menggunakan user `root` secara default sehingga meningkatkan risiko penyalahgunaan hak akses apabila container berhasil diretas.
+   - Lalu lintas HTTP pada port 8080 belum dienkripsi menggunakan SSL/TLS sehingga berisiko disadap.
+
+2. **Risiko Operasional:**
+   - **Ketiadaan Limitasi Resource:** Tidak adanya batasan penggunaan Memory dan CPU dapat memicu kondisi *Out-of-Memory* (OOM) pada host apabila container mengalami *memory leak* atau menggunakan resource secara berlebihan.
+
+## Rekomendasi Perbaikan (Production-Like Environment)
+
+1. **Manajemen Kredensial:**
+   - Gunakan Docker Secrets atau variabel lingkungan yang bersumber dari file `.env` untuk memisahkan kredensial dari manifest Docker Compose.
+   - Pastikan file `.env` tidak dimasukkan ke repository Git.
+
+2. **Security Hardening:**
+   - Tambahkan instruksi `USER` pada Dockerfile Flask agar aplikasi berjalan menggunakan user non-root.
+   - Terapkan Reverse Proxy HTTPS menggunakan Nginx dengan sertifikat SSL/TLS dari Certbot atau Let's Encrypt.
+
+3. **Pembatasan Resource:**
+   - Deklarasikan batasan penggunaan CPU dan Memory pada file `docker-compose.yml` untuk mencegah penggunaan resource secara berlebihan.
+
+   Contoh konfigurasi:
+
+   ```yaml
+   deploy:
+     resources:
+       limits:
+         cpus: '0.50'
+         memory: 256M
+   ```
+
+4. **Strategi Backup Otomatis:**
+   - Jadwalkan proses backup database PostgreSQL secara berkala menggunakan `pg_dump` yang diintegrasikan dengan cron job.
+   - Simpan hasil backup pada lokasi penyimpanan terpisah atau layanan cloud storage.
+
+## Evaluasi dan Latihan Mandiri
+
+1. **Mengapa user-defined bridge lebih baik daripada default bridge untuk multi-container application?**
+
+   User-defined bridge menyediakan fitur *Automatic DNS Resolution* antar-container berdasarkan nama service atau container dan memberikan isolasi jaringan yang lebih baik dibandingkan default bridge.
+
+2. **Apa risiko bind mount terhadap keamanan host?**
+
+   Bind mount memberikan akses langsung container ke sistem file host. Jika container diretas atau berjalan sebagai root, penyerang dapat mengubah atau menghapus file sensitif milik host.
+
+3. **Apa perbedaan `docker compose down` dan `docker compose down -v`?**
+
+   Perintah `docker compose down` hanya menghentikan dan menghapus container serta network. Sementara itu, penambahan opsi `-v` akan menghapus seluruh Named Volume yang terikat pada stack tersebut sehingga berisiko menyebabkan kehilangan data permanen.
+
+4. **Kapan `depends_on` dengan healthcheck lebih tepat daripada `depends_on` biasa?**
+
+   Penggunaan `condition: service_healthy` memastikan container yang bergantung pada service lain (seperti aplikasi) baru dijalankan setelah service utama (database) benar-benar siap menerima koneksi, bukan sekadar ketika container database mulai diinisialisasi.
+
+5. **Bagaimana strategi backup volume untuk database produksi?**
+
+   Menggunakan perkakas native seperti `pg_dump` atau `pg_dumpall` secara berkala (*scheduled backup*), mengaktifkan *Write-Ahead Logging* (WAL) streaming ke storage terpisah, serta menguji prosedur *disaster recovery* secara berkala.
