@@ -110,14 +110,14 @@ Memeriksa catatan log pada setiap container serta file `access.log` dan `error.l
 ## 6. Checklist Verifikasi & Peta Konsep
 
 ### Checklist Hasil Pengujian (`PASS`)
-* `docker compose config` tidak menghasilkan galat.
-* `flask-app` berstatus `healthy`.
-* HTTP port `8080` menghasilkan redirect `301`.
-* HTTPS port `8443` menampilkan halaman Apache.
-* `/api/` menghasilkan respons JSON Flask.
-* TLS 1.2 atau TLS 1.3 berhasil dinegosiasikan.
-* Apache dan Flask tidak memiliki *published port* ke host.
-* Request tercatat pada *access log* Nginx.
+* `docker compose config` tidak menghasilkan galat. ✅
+* `flask-app` berstatus `healthy`. ✅
+* HTTP port `8080` menghasilkan redirect `301`. ✅
+* HTTPS port `8443` menampilkan halaman Apache. ✅
+* `/api/` menghasilkan respons JSON Flask. ✅
+* TLS 1.2 atau TLS 1.3 berhasil dinegosiasikan. ✅
+* Apache dan Flask tidak memiliki *published port* ke host. ✅
+* Request tercatat pada *access log* Nginx. ✅
 
 ### Peta Konsep Bab 4
 ![Peta Konsep Bab 4](images/gambar_26.jpg)
