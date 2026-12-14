@@ -321,8 +321,6 @@ sequenceDiagram
 
 **Analisa :** setelah login, identitas adminlab menampilkan role admin dan viewer. Kedua role ini menjadi dasar adminlab untuk mengakses endpoint /viewer dan /admin.
 
-<p align="center">⬜ <strong>Gambar belum ditambahkan:</strong> adminlab pada /admin (200)</p>
-
 ### Kotak Perintah F — Menjalankan Negative Test
 
 <p align="center">
@@ -362,8 +360,6 @@ sequenceDiagram
 ### Kotak Perintah I — Cleanup
 
 Perintah docker compose down --remove-orphans dijalankan setelah seluruh pengujian selesai, tanpa menghapus volume database.
-
-<p align="center">⬜ <strong>Gambar belum ditambahkan:</strong> hasil docker compose down --remove-orphans</p>
 
 ## Latihan Mandiri
 
@@ -429,8 +425,6 @@ Tanda * berarti keputusan berdasarkan aturan role pada kode dan belum ditunjukka
 
 **Analisa :** menu Sessions menampilkan sesi SSO aktif milik auditorlab pada client flask-app, lengkap dengan waktu mulai dan akses terakhir.
 
-<p align="center">⬜ <strong>Gambar belum ditambahkan:</strong> mahasiswa1 masih dapat membuka /viewer setelah lebih dari 60 detik</p>
-
 Expiration access token adalah masa berlaku token untuk mengakses API, yaitu 60 detik. Sesi Flask adalah status login pada aplikasi yang disimpan dalam cookie bertanda tangan, dengan masa berlaku 900 detik sejak login. Sesi SSO Keycloak adalah status login pada Identity Provider, dengan batas idle 900 detik dan maksimum 8 jam.
 
 Ketiganya berdiri sendiri. Karena aplikasi memeriksa role yang tersimpan di sesi Flask, halaman yang dilindungi tetap dapat dibuka walaupun access token sudah kedaluwarsa. Selama sesi SSO masih aktif, pengguna yang logout lokal dapat masuk lagi tanpa password. Karena itu pencabutan akses harus memperhatikan ketiga masa berlaku tersebut.
@@ -481,8 +475,6 @@ Untuk pengguna yang banyak, role melalui group lebih mudah diaudit, asalkan role
 > **Soal:** Ubah satu karakter pada ID Token di lingkungan pengujian terpisah dan jelaskan mengapa signature validation harus gagal.
 
 Pengujian menggunakan scripts/tamper_test.py dengan kunci RSA sementara dan token tiruan, sehingga tidak ada token asli yang dipakai. Perintahnya: docker compose exec -T app python - < scripts/tamper_test.py
-
-<p align="center">⬜ <strong>Gambar belum ditambahkan:</strong> hasil tamper_test.py</p>
 
 Signature RS256 dihitung dari header dan payload menggunakan private key penerbit. Jika satu karakter diubah, hash SHA-256 dari isi token berbeda, atau signature tidak lagi sah, sehingga verifikasi dengan public key harus gagal. Penyerang tidak dapat membuat signature baru tanpa private key. Token yang hanya bisa didekode belum tentu dapat dipercaya.
 
@@ -538,8 +530,6 @@ Urutan migrasi: menyiapkan domain, sertifikat, secret, dan database produksi; me
 | auditorlab | - | auditor, default-roles-devsecops-lab | - | Retain |
 | mahasiswa1 | kelas-a | admin | - | Revoke |
 | mahasiswa1 | kelas-a | viewer | viewer | Revoke direct (sudah dari group) |
-
-<p align="center">⬜ <strong>Gambar belum ditambahkan:</strong> access review setelah role admin mahasiswa1 dicabut</p>
 
 Pencabutan role belum berlaku pada sesi Flask yang sudah ada. Setelah revoke, sesi pengguna perlu diakhiri lalu login ulang agar role yang baru terbaca.
 
